@@ -27,19 +27,9 @@ cd amplitudes.me
 pnpm install
 ```
 
-3. set up spotify integration (optional)
+3. set your [stats.fm](https://stats.fm) username (optional)
 
-- create a [spotify developer application](https://developer.spotify.com/dashboard/applications)
-- get your client id and client secret
-- create a `.dev.vars` file in the root directory with:
-
-```
-SPOTIFY_CLIENT_ID=your_client_id_here
-SPOTIFY_CLIENT_SECRET=your_client_secret_here
-SPOTIFY_REFRESH_TOKEN=your_refresh_token_here
-```
-
-- to obtain a refresh token, use the [spotify authorization guide](https://developer.spotify.com/documentation/general/guides/authorization/code-flow/)
+the "now playing" card reads from the public stats.fm api, no keys needed. change the user id in `STATSFM_API` at the top of `server/api/music.ts` to your own, and make sure "currently playing" is public in your stats.fm privacy settings.
 
 4. run development server
 
@@ -58,10 +48,6 @@ this site uses cloudflare pages for hosting. to deploy your own:
 3. use these build settings:
    - build command: `pnpm run build`
    - output directory: `dist`
-4. add the spotify environment variables in cloudflare pages settings:
-   - `SPOTIFY_CLIENT_ID`
-   - `SPOTIFY_CLIENT_SECRET`
-   - `SPOTIFY_REFRESH_TOKEN`
 
 alternatively, use the wrangler cli:
 

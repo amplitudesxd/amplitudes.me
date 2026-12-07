@@ -1,13 +1,41 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-:root {
-  font-family: Inter, sans-serif;
-  font-feature-settings:
-    'liga' 1,
-    'calt' 1; /* fix for Chrome */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-neutral-900 text-neutral-300 antialiased;
+    font-feature-settings:
+      'liga' 1,
+      'calt' 1; /* fix for Chrome */
+  }
+
+  ::selection {
+    @apply bg-purple-500/30 text-purple-100;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-purple-400;
+  }
+}
+
+.prose {
+  --tw-prose-invert-links: var(--color-purple-300);
+}
+
+/* nuxt content wraps headings in anchor links; they shouldn't look like links */
+.prose :where(h1, h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
 }

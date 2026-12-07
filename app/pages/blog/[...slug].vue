@@ -1,25 +1,22 @@
 <template>
-  <div class="mx-auto max-w-2xl px-4 py-8">
-    <!-- Header -->
-    <header class="mb-10">
-      <NuxtLink
-        to="/blog"
-        class="mb-6 inline-flex items-center text-gray-400 transition-colors duration-300 hover:text-purple-400"
-      >
-        <Icon name="bx:left-arrow-alt" class="mr-2" />
-        <span>back to blog</span>
-      </NuxtLink>
+  <div class="mx-auto max-w-3xl px-6 pt-24 pb-32 sm:pt-32">
+    <BackLink to="/blog">writing</BackLink>
 
-      <h1 class="mb-4 text-3xl font-bold text-purple-400">{{ post!.title }}</h1>
-      <p class="text-gray-300">{{ formatDate(new Date(post!.date)) }}</p>
+    <header class="mt-6">
+      <h1
+        class="text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-neutral-100 sm:text-6xl"
+      >
+        {{ post!.title }}
+      </h1>
+      <time :datetime="post!.date" class="mt-5 block text-lg text-neutral-500">
+        {{ formatDate(post!.date) }}
+      </time>
     </header>
 
-    <!-- Article -->
-    <article class="max-w-none">
-      <!-- Content -->
-      <div class="prose prose-neutral prose-invert">
-        <ContentRenderer :value="post!" />
-      </div>
+    <article
+      class="prose prose-lg prose-neutral prose-invert prose-headings:font-semibold prose-headings:tracking-[-0.03em] mt-14 max-w-2xl"
+    >
+      <ContentRenderer :value="post!" />
     </article>
   </div>
 </template>
@@ -40,19 +37,9 @@ if (!post.value) {
 }
 
 useSeo({
-  title: post.value ? post.value.title : 'post not found',
-  description: post.value?.description || 'blog post not found',
-  url: `https://amplitudes.me/blog/${Array.isArray(params.slug) ? params.slug.join('/') : params.slug}`,
+  title: post.value.title,
+  description: post.value.description,
+  url: `https://amplitudes.me${path}`,
   type: 'article',
 });
-
-function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-    .format(date)
-    .toLowerCase();
-}
 </script>

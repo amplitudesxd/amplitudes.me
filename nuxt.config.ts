@@ -13,6 +13,15 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1.0',
       title: 'amplitudes',
       meta: [{ name: 'theme-color', content: '#c27aff' }],
+      link: [
+        {
+          rel: 'preload',
+          href: '/fonts/InterVariable.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
+        },
+      ],
     },
   },
   css: ['~/assets/css/main.css'],
@@ -28,22 +37,10 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/sitemap',
     '@nuxt/content',
-    'nitro-cloudflare-dev',
-    '@vueuse/nuxt',
     '@nuxt/icon',
-    '@nuxt/fonts',
   ],
-  fonts: {
-    families: [
-      {
-        name: 'Inter',
-        src: '/fonts/InterVariable.woff2',
-        weight: '100 900',
-        display: 'swap',
-      },
-    ],
-  },
   icon: {
+    customCollections: [{ prefix: 'logo', dir: './app/assets/icons' }],
     clientBundle: {
       scan: true,
     },
@@ -55,6 +52,9 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
   content: {
+    experimental: {
+      sqliteConnector: 'native',
+    },
     build: {
       markdown: {
         highlight: {
