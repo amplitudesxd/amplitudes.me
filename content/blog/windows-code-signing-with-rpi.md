@@ -3,6 +3,8 @@ title: how i save $300/month on code signing with a raspberry pi
 date: 2025-06-29
 ---
 
+**update, 7 december 2026:** if i were doing this today, i'd use [Azure Artifact Signing](https://azure.microsoft.com/en-us/products/artifact-signing) instead, if you're eligible for it.
+
 code signing doesn't have to be expensive. i built a self-hosted setup for less than what most cloud services charge in a month.
 
 if you want Windows to stop flagging your app as suspicious or scaring users with SmartScreen warnings, you'll need a code signing certificate.
