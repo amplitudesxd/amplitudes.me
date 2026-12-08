@@ -3,7 +3,7 @@
     <h1
       class="text-5xl leading-[0.95] font-semibold tracking-[-0.045em] text-neutral-100 sm:text-7xl"
     >
-      hey, i'm <span class="text-purple-400">amplitudes</span>.
+      hey, i'm amplitudes.
     </h1>
 
     <div class="mt-6 h-8 text-lg font-medium tracking-[-0.015em] sm:text-xl">
