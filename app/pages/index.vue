@@ -53,6 +53,9 @@
         <a href="mailto:hey@amplitudes.me">hey@amplitudes.me</a> :) i'm also on
         <a href="https://github.com/amplitudesxd" target="_blank" rel="noopener noreferrer">
           <Icon name="bx:bxl-github" class="text-[1.05em]" />github</a
+        >,
+        <a href="https://x.com/tomaxxing" target="_blank" rel="noopener noreferrer">
+          <Icon name="logo:x" class="text-[0.8em]" />xitter</a
         >
         and
         <a
